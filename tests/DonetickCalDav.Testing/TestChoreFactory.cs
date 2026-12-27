@@ -34,7 +34,7 @@ public static class TestChoreFactory
         Name = "Chore with due date",
         FrequencyType = "no_repeat",
         Status = 0,
-        Priority = 2,
+        Priority = ChorePriority.Medium,
         IsActive = true,
         NextDueDate = dueDate ?? BaseDate.AddDays(3),
         CreatedAt = BaseDate,
@@ -67,7 +67,7 @@ public static class TestChoreFactory
         Name = "Labeled chore",
         FrequencyType = "no_repeat",
         Status = 1, // InProgress
-        Priority = 3, // High
+        Priority = ChorePriority.High,
         IsActive = true,
         LabelsV2 = [new() { Id = 10, Name = "Work" }, new() { Id = 11, Name = "Urgent" }],
         CreatedAt = BaseDate,

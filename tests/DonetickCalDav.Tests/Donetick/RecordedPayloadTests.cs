@@ -30,7 +30,7 @@ public class RecordedPayloadTests
 
         var rent = chores.Single(c => c.Name == "Pay rent");
         rent.LabelsV2!.Select(l => l.Name).Should().Equal("Finance");
-        rent.Priority.Should().Be(ChorePriority.High);
+        rent.Priority.Should().Be(ChorePriority.Medium);
         rent.FrequencyMetadata!.Days.Should().Equal("1");
 
         var dentist = chores.Single(c => c.Name == "Call the dentist");

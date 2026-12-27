@@ -11,14 +11,17 @@ public static class ChoreStatus
     public const int PendingApproval = 3;
 }
 
-/// <summary>Donetick chore priority values (from the API "priority" integer field).</summary>
+/// <summary>
+/// Donetick chore priority values (from the API "priority" integer field).
+/// Donetick shows them as P1 to P4, where P1 is the most urgent.
+/// </summary>
 public static class ChorePriority
 {
     public const int None = 0;
-    public const int Low = 1;
-    public const int Medium = 2;
-    public const int High = 3;
-    public const int Urgent = 4;
+    public const int Urgent = 1;
+    public const int High = 2;
+    public const int Medium = 3;
+    public const int Low = 4;
 }
 
 /// <summary>

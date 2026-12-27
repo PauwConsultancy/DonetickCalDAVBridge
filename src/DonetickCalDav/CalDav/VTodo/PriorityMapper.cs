@@ -7,6 +7,7 @@ namespace DonetickCalDav.CalDav.VTodo;
 /// iCalendar PRIORITY (0-9, RFC 5545 Section 3.8.1.9).
 /// </summary>
 /// <remarks>
+/// Donetick: 0 = none, 1 = P1 (most urgent), 4 = P4 (least urgent).
 /// iCalendar: 0 = undefined, 1 = highest, 5 = medium, 9 = lowest.
 /// </remarks>
 public static class PriorityMapper
@@ -14,10 +15,10 @@ public static class PriorityMapper
     /// <summary>Converts Donetick priority (0-4) to iCalendar PRIORITY (0-9).</summary>
     public static int ToVTodoPriority(int donetickPriority) => donetickPriority switch
     {
-        ChorePriority.Low    => 9,  // Lowest iCal
-        ChorePriority.Medium => 5,  // Medium iCal
-        ChorePriority.High   => 3,  // High iCal
         ChorePriority.Urgent => 1,  // Highest iCal
+        ChorePriority.High   => 3,  // High iCal
+        ChorePriority.Medium => 5,  // Medium iCal
+        ChorePriority.Low    => 9,  // Lowest iCal
         _ => 0,                     // Undefined iCal
     };
 
