@@ -247,10 +247,10 @@ Priority is shown, not written back.
 | Donetick priority | iCalendar PRIORITY |
 |-------------------|--------------------|
 | 0 None | 0 (undefined) |
-| 1 Low | 9 |
-| 2 Medium | 5 |
-| 3 High | 3 |
-| 4 Urgent | 1 |
+| 1 Urgent (P1) | 1 |
+| 2 High (P2) | 3 |
+| 3 Medium (P3) | 5 |
+| 4 Low (P4) | 9 |
 
 ### BR-07 Due date presentation
 - No due date in Donetick: no DUE and no DTSTART.

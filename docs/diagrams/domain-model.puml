@@ -62,10 +62,10 @@ package "Donetick.Models  (eAPI contract)" {
 
   class ChorePriority <<constants>> {
     None = 0
-    Low = 1
-    Medium = 2
-    High = 3
-    Urgent = 4
+    Urgent = 1
+    High = 2
+    Medium = 3
+    Low = 4
   }
 
   DonetickChore "1" *-- "0..*" DonetickLabel : labelsV2

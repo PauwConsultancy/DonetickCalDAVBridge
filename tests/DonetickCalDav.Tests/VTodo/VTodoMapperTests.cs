@@ -197,7 +197,7 @@ public class VTodoMapperTests
     public void ToIcsString_HighPriorityChore_SetsPriority()
     {
         var chore = TestChoreFactory.Simple();
-        chore.Priority = 3; // High
+        chore.Priority = ChorePriority.High;
 
         var ics = VTodoMapper.ToIcsString(chore);
         var calendar = Calendar.Load(ics)!;

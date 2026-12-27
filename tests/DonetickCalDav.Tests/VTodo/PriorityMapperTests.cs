@@ -9,10 +9,10 @@ public class PriorityMapperTests
 
     [Theory]
     [InlineData(0, 0)]  // None    → undefined
-    [InlineData(1, 9)]  // Low     → lowest iCal
-    [InlineData(2, 5)]  // Medium  → medium iCal
-    [InlineData(3, 3)]  // High    → high iCal
-    [InlineData(4, 1)]  // Urgent  → highest iCal
+    [InlineData(1, 1)]  // P1 Urgent → highest iCal
+    [InlineData(2, 3)]  // P2 High   → high iCal
+    [InlineData(3, 5)]  // P3 Medium → medium iCal
+    [InlineData(4, 9)]  // P4 Low    → lowest iCal
     public void ToVTodoPriority_MapsAllDonetickValues(int donetick, int expectedICal)
     {
         PriorityMapper.ToVTodoPriority(donetick).Should().Be(expectedICal);
@@ -29,15 +29,15 @@ public class PriorityMapperTests
 
     [Theory]
     [InlineData(0, 0)]  // undefined → None
-    [InlineData(1, 4)]  // highest   → Urgent
-    [InlineData(2, 4)]  // highest   → Urgent
-    [InlineData(3, 3)]  // high      → High
-    [InlineData(4, 3)]  // high      → High
-    [InlineData(5, 2)]  // medium    → Medium
-    [InlineData(6, 2)]  // medium    → Medium
-    [InlineData(7, 1)]  // lowest    → Low
-    [InlineData(8, 1)]  // lowest    → Low
-    [InlineData(9, 1)]  // lowest    → Low
+    [InlineData(1, 1)]  // highest   → Urgent
+    [InlineData(2, 1)]  // highest   → Urgent
+    [InlineData(3, 2)]  // high      → High
+    [InlineData(4, 2)]  // high      → High
+    [InlineData(5, 3)]  // medium    → Medium
+    [InlineData(6, 3)]  // medium    → Medium
+    [InlineData(7, 4)]  // lowest    → Low
+    [InlineData(8, 4)]  // lowest    → Low
+    [InlineData(9, 4)]  // lowest    → Low
     public void FromVTodoPriority_MapsAllICalRanges(int ical, int expectedDonetick)
     {
         PriorityMapper.FromVTodoPriority(ical).Should().Be(expectedDonetick);

@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - VTODO output: `PRODID` is now the bridge's own, the redundant `DURATION` next to `DUE` is no longer emitted (RFC 5545 does not allow both), and several labels are emitted as one `CATEGORIES` line. `DUE`, `DTSTART` and all other properties are unchanged
 
 ### Fixed
+- Priorities were reversed in the client: Donetick's P1 (value 1) is the most urgent, but it was sent as iCalendar 9 (lowest) and P4 as 1 (highest). P1 to P4 now map to 1, 3, 5 and 9. Clients pick up the new value of an existing task once it changes in Donetick, because the ETag does not depend on the mapping
 - `NullReferenceException` during ICS serialisation under concurrent requests: `VTodoMapper` shared one `CalendarSerializer`, whose context is not thread-safe. This was also the cause of the "known flaky" GetHandler test; the annotation is removed and a regression test added
 
 ### Documentation
